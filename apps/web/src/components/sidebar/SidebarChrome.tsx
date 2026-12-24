@@ -279,7 +279,12 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
     "/issues",
     "/usage",
   ].includes(pathname);
-  const showMore = moreOpen || onMorePage;
+  const [foldedOn, setFoldedOn] = useState<string | null>(null);
+  const showMore = moreOpen || (onMorePage && foldedOn !== pathname);
+  const toggleMore = () => {
+    setMoreOpen(!showMore);
+    setFoldedOn(showMore ? pathname : null);
+  };
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -379,7 +384,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
             onClick={handleAccountsClick}
           />
           <SidebarMenuItem>
-            <SidebarMenuButton aria-expanded={showMore} onClick={() => setMoreOpen(!showMore)}>
+            <SidebarMenuButton aria-expanded={showMore} onClick={toggleMore}>
               <ChevronRightIcon
                 className={cn(
                   "transition-transform duration-200 motion-reduce:transition-none",
