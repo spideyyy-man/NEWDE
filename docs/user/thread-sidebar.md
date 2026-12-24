@@ -348,7 +348,7 @@ When an agent names a provider but not an account, it uses the parent's account 
 other accounts for that provider. An account whose reported limit is used up goes last. An account
 with no limit reading keeps its place.
 
-On web and desktop, open **Agent overview** from the bottom of the sidebar or the command palette
+On web and desktop, open **Agent overview** under **More** in the sidebar or from the command palette
 to see every account on your connected environments at once: what each one is running, its most
 used limit window, and when it was last active. Below that, delegated tasks are grouped under the
 thread that started them, with running ones first.
