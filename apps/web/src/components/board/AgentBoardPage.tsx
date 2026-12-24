@@ -25,6 +25,8 @@ import { SidebarInset } from "../ui/sidebar";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadcrumb";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import { HelperBots } from "../agents/HelperBots";
+import { helperLeadKey, helpersByLead } from "../agents/HelperBots.logic";
 import { type BoardColumn, boardTime, groupBoardThreads } from "./AgentBoard.logic";
 
 /** Done only grows, so the board shows the latest of it; the sidebar lists the rest. */
@@ -41,8 +43,10 @@ function BoardCard({
   thread,
   column,
   projectTitle,
+  helpers,
   now,
 }: {
+  readonly helpers: ReadonlyArray<EnvironmentThreadShell>;
   readonly thread: EnvironmentThreadShell;
   readonly column: BoardColumn;
   readonly projectTitle: string | null;
@@ -124,6 +128,7 @@ function BoardCard({
           </Button>
         ) : null}
       </div>
+      <HelperBots helpers={helpers} />
     </li>
   );
 }
@@ -140,6 +145,7 @@ export function AgentBoardPage() {
   const shells = useAtomValue(environmentThreadShells.quietThreadShellsAtom);
   const projects = useProjects();
   const columns = groupBoardThreads(shells, new Date(now).toISOString());
+  const helpers = helpersByLead(shells);
   const projectTitle = (thread: EnvironmentThreadShell) =>
     projects.find(
       (project) =>
@@ -212,6 +218,7 @@ export function AgentBoardPage() {
                           key={`${thread.environmentId}:${thread.id}`}
                           thread={thread}
                           column={column}
+                          helpers={helpers.get(helperLeadKey(thread)) ?? []}
                           projectTitle={projectTitle(thread)}
                           now={now}
                         />

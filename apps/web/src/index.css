@@ -658,6 +658,30 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 }
 
+/* A helper agent pacing about. Stepped and paused off screen, so it does not repaint every frame. */
+@utility helper-wander {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: helper-wander 3.6s steps(9) infinite;
+    animation-play-state: var(--visible-animation-state, paused);
+  }
+}
+
+@keyframes helper-wander {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(6px, -4px) rotate(10deg);
+  }
+  50% {
+    transform: translate(0, 2px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(-6px, -4px) rotate(-10deg);
+  }
+}
+
 @utility visible-animate-spin {
   animation: var(--animate-spin);
   animation-play-state: var(--visible-animation-state, paused);

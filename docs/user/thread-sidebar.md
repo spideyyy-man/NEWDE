@@ -348,6 +348,10 @@ When an agent names a provider but not an account, it uses the parent's account 
 other accounts for that provider. An account whose reported limit is used up goes last. An account
 with no limit reading keeps its place.
 
+On web and desktop, each sub-agent that is working appears as a small moving robot under the open
+chat in the sidebar, and on that chat's card on the agent board. Hover or select a robot to see its
+task and open its chat. Robots leave when their work is finished.
+
 On web and desktop, open **Agent overview** under **More** in the sidebar or from the command palette
 to see every account on your connected environments at once: what each one is running, its most
 used limit window, and when it was last active. Below that, delegated tasks are grouped under the

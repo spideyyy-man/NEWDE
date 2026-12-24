@@ -13236,5 +13236,9 @@
   "62bd3d44734fd33e": "Ver todos los proyectos y quién trabaja en ellos",
   "e8dca888c8b36fdd": "Aquí no hay nada que comparar. Pide lo mismo a varios agentes desde un chat nuevo y compara sus resultados desde el tablero de agentes.",
   "cc9cd59ce83cc2dd": "Más",
-  "4a4c011f5646960e": "Ayuda a {lead}"
+  "4a4c011f5646960e": "Ayuda a {lead}",
+  "4f8d23404f0cda42": "Agentes ayudantes",
+  "a520f98814571237": "Trabajando",
+  "4623ebacd76ac107": "{task}: {status}",
+  "4497b4807beddf9c": "Abrir el chat de este agente"
 }

@@ -1,3 +1,4 @@
+import { ThreadHelperBots } from "../agents/HelperBots";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
 import { ThreadHoverCard, ThreadHoverCardPopup } from "../ThreadHoverCard";
@@ -1534,6 +1535,7 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
           </TooltipTrigger>
           {detailsTooltip}
         </Tooltip>
+        {props.isActive ? <ThreadHelperBots lead={thread} /> : null}
       </li>
     );
   }
@@ -1754,6 +1756,7 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
         </TooltipTrigger>
         {detailsTooltip}
       </Tooltip>
+      {props.isActive ? <ThreadHelperBots lead={thread} /> : null}
     </li>
   );
 });
