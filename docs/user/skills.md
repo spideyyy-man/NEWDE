@@ -1,7 +1,7 @@
 # Skills
 
 A skill is a folder of instructions that teaches an agent one kind of job, such as filling in PDF
-forms. Open **Skills** in the sidebar to add skills to every connected agent at once.
+forms. Open **Skills** under **More** in the sidebar to add skills to every connected agent at once.
 
 ## Add skills from GitHub
 

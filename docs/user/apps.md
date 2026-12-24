@@ -1,6 +1,6 @@
 # Apps
 
-Open **Apps** in the sidebar to let your agents work in services such as Figma, Notion or Linear.
+Open **Apps** under **More** in the sidebar to let your agents work in services such as Figma, Notion or Linear.
 Adding an app gives it to every connected agent that supports it: Claude, Codex, Cursor, Grok, Kiro
 and OpenCode.
 

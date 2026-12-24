@@ -1,3 +1,4 @@
+import * as Schema from "effect/Schema";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -7,6 +8,7 @@ import {
   SquareKanbanIcon,
   BlocksIcon,
   BoxesIcon,
+  ChevronRightIcon,
   HammerIcon,
   NotebookPenIcon,
   PuzzleIcon,
@@ -55,6 +57,7 @@ import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
+import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { observeResize } from "~/lib/observeResize";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
@@ -256,7 +259,7 @@ function SidebarPageLink({
   );
 }
 
-/** The app's pages, listed above the chats so they scroll away with them. */
+/** The app's pages, listed above the chats so they scroll away with them. The main ones stay short. */
 export const SidebarPageNav = memo(function SidebarPageNav() {
   const navigate = useNavigate();
   const gt = useGT();
@@ -264,6 +267,19 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
+  const [moreOpen, setMoreOpen] = useLocalStorage("sidebar-more-pages", false, Schema.Boolean);
+  // The current page stays listed even while the rest are folded away.
+  const onMorePage = [
+    "/skills",
+    "/apps",
+    "/memory",
+    "/agents",
+    "/grid",
+    "/pull-requests",
+    "/issues",
+    "/usage",
+  ].includes(pathname);
+  const showMore = moreOpen || onMorePage;
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -362,66 +378,81 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
             isActive={pathname === "/accounts"}
             onClick={handleAccountsClick}
           />
-          <SidebarPageLink
-            icon={<PuzzleIcon />}
-            label={gt("Skills")}
-            hint={gt("Teach every agent a new job")}
-            isActive={pathname === "/skills"}
-            onClick={handleSkillsClick}
-          />
-          <SidebarPageLink
-            icon={<BlocksIcon />}
-            label={gt("Apps", { $context: "services such as Figma that agents can use" })}
-            hint={gt("Let your agents use Figma, Notion and more")}
-            isActive={pathname === "/apps"}
-            onClick={handleAppsClick}
-          />
-          <SidebarPageLink
-            icon={<NotebookPenIcon />}
-            label={gt("Memory", { $context: "what agents remember" })}
-            hint={gt("What your agents remember")}
-            isActive={pathname === "/memory"}
-            onClick={handleMemoryClick}
-          />
-          <SidebarPageLink
-            icon={<BotIcon />}
-            label={gt("Agent overview")}
-            hint={gt("What each agent is doing now")}
-            isActive={pathname === "/agents"}
-            onClick={handleAgentsClick}
-          />
-          <SidebarPageLink
-            icon={<LayoutGridIcon />}
-            label={gt("Agent grid")}
-            hint={gt("Watch several chats side by side")}
-            isActive={pathname === "/grid"}
-            onClick={handleGridClick}
-          />
-          {pullRequestsSupported ? (
-            <SidebarPageLink
-              icon={<PullRequestGlyph.pullRequest />}
-              label={gt("Pull requests")}
-              hint={gt("Review and merge code changes")}
-              isActive={pathname === "/pull-requests"}
-              onClick={handlePullRequestsClick}
-            />
+          <SidebarMenuItem>
+            <SidebarMenuButton aria-expanded={showMore} onClick={() => setMoreOpen(!showMore)}>
+              <ChevronRightIcon
+                className={cn(
+                  "transition-transform duration-200 motion-reduce:transition-none",
+                  showMore && "rotate-90",
+                )}
+              />
+              <span>{gt("More", { $context: "shows the rest of the sidebar pages" })}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          {showMore ? (
+            <>
+              <SidebarPageLink
+                icon={<PuzzleIcon />}
+                label={gt("Skills")}
+                hint={gt("Teach every agent a new job")}
+                isActive={pathname === "/skills"}
+                onClick={handleSkillsClick}
+              />
+              <SidebarPageLink
+                icon={<BlocksIcon />}
+                label={gt("Apps", { $context: "services such as Figma that agents can use" })}
+                hint={gt("Let your agents use Figma, Notion and more")}
+                isActive={pathname === "/apps"}
+                onClick={handleAppsClick}
+              />
+              <SidebarPageLink
+                icon={<NotebookPenIcon />}
+                label={gt("Memory", { $context: "what agents remember" })}
+                hint={gt("What your agents remember")}
+                isActive={pathname === "/memory"}
+                onClick={handleMemoryClick}
+              />
+              <SidebarPageLink
+                icon={<BotIcon />}
+                label={gt("Agent overview")}
+                hint={gt("What each agent is doing now")}
+                isActive={pathname === "/agents"}
+                onClick={handleAgentsClick}
+              />
+              <SidebarPageLink
+                icon={<LayoutGridIcon />}
+                label={gt("Agent grid")}
+                hint={gt("Watch several chats side by side")}
+                isActive={pathname === "/grid"}
+                onClick={handleGridClick}
+              />
+              {pullRequestsSupported ? (
+                <SidebarPageLink
+                  icon={<PullRequestGlyph.pullRequest />}
+                  label={gt("Pull requests")}
+                  hint={gt("Review and merge code changes")}
+                  isActive={pathname === "/pull-requests"}
+                  onClick={handlePullRequestsClick}
+                />
+              ) : null}
+              {issuesSupported ? (
+                <SidebarPageLink
+                  icon={<IssueGlyph.issue />}
+                  label={gt("Issues", { $context: "sidebar link to the list of issues" })}
+                  hint={gt("Bugs and tasks from your repositories")}
+                  isActive={pathname === "/issues"}
+                  onClick={handleIssuesClick}
+                />
+              ) : null}
+              <SidebarPageLink
+                icon={<ChartNoAxesColumnIcon />}
+                label={gt("Usage")}
+                hint={gt("How much of each plan you have used")}
+                isActive={pathname === "/usage"}
+                onClick={handleUsageClick}
+              />
+            </>
           ) : null}
-          {issuesSupported ? (
-            <SidebarPageLink
-              icon={<IssueGlyph.issue />}
-              label={gt("Issues", { $context: "sidebar link to the list of issues" })}
-              hint={gt("Bugs and tasks from your repositories")}
-              isActive={pathname === "/issues"}
-              onClick={handleIssuesClick}
-            />
-          ) : null}
-          <SidebarPageLink
-            icon={<ChartNoAxesColumnIcon />}
-            label={gt("Usage")}
-            hint={gt("How much of each plan you have used")}
-            isActive={pathname === "/usage"}
-            onClick={handleUsageClick}
-          />
         </SidebarMenu>
       </nav>
     </SidebarGroup>

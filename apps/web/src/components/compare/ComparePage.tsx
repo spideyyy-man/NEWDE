@@ -219,9 +219,16 @@ export function ComparePage({ env, comparison }: CompareSearch) {
         </WorkspacePageHeader>
         <ScrollArea className="min-h-0 flex-1">
           {threads.length === 0 ? (
-            <p className="p-6 text-sm text-muted-foreground">
-              {gt("These chats are not here any more.")}
-            </p>
+            <div className="flex flex-col items-start gap-3 p-6">
+              <p className="max-w-prose text-sm text-muted-foreground">
+                {gt(
+                  "There is nothing to compare here. Ask several agents the same thing from a new chat, then compare their results from the agent board.",
+                )}
+              </p>
+              <Button size="sm" variant="outline" render={<Link to="/board" />}>
+                {gt("Open agent board")}
+              </Button>
+            </div>
           ) : (
             <div className="flex flex-col gap-3 p-3">
               <p role="status" className="px-1 text-sm text-muted-foreground">

@@ -90,9 +90,9 @@ function BoardCard({
           </span>
         ) : null}
       </Link>
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         {pill ? (
-          <span className={cn("min-w-0 truncate text-xs", pill.colorClass)}>{m(pill.label)}</span>
+          <span className={cn("shrink-0 text-xs", pill.colorClass)}>{m(pill.label)}</span>
         ) : null}
         <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
           {formatRelativeTimeLabel(boardTime(thread), now, m)}

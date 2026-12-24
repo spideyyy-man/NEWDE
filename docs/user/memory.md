@@ -1,7 +1,7 @@
 # Memory
 
 Memory is a set of short notes that every agent can read, so a new chat does not start from zero.
-Open **Memory** in the sidebar to see and change them.
+Open **Memory** under **More** in the sidebar to see and change them.
 
 There is one set of notes for each project, and one for the whole device. Use the device notes for
 things that are true everywhere, such as how you like replies to be written. To go straight to a

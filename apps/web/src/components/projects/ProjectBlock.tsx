@@ -35,9 +35,16 @@ export function ProjectCover({ project }: { readonly project: EnvironmentProject
       />
     );
   }
+  // Each project gets its own shade of the brand colours, so blocks without a picture differ.
+  const hue = [...project.id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360;
   return (
-    <span className="flex size-full items-center justify-center bg-linear-to-br from-brand-start via-brand-mid to-brand-end">
-      <span className="flex size-14 items-center justify-center rounded-2xl bg-background text-foreground">
+    <span className="relative flex size-full items-center justify-center">
+      <span
+        aria-hidden
+        className="absolute inset-0 bg-linear-to-br from-brand-start via-brand-mid to-brand-end"
+        style={{ filter: `hue-rotate(${hue}deg)` }}
+      />
+      <span className="relative flex size-14 items-center justify-center rounded-2xl bg-background text-foreground">
         <ProjectFavicon project={project} className="size-8" />
       </span>
     </span>
