@@ -84,6 +84,11 @@ function BoardCard({
         {meta.length > 0 ? (
           <span className="truncate text-xs text-muted-foreground">{meta.join(" · ")}</span>
         ) : null}
+        {thread.delegatedFrom ? (
+          <span className="truncate text-xs text-muted-foreground">
+            {gt("Helping {lead}", { lead: thread.delegatedFrom.title })}
+          </span>
+        ) : null}
         {failed && thread.runtime?.lastError ? (
           <span className="line-clamp-2 text-xs text-destructive-foreground wrap-anywhere">
             {thread.runtime.lastError}

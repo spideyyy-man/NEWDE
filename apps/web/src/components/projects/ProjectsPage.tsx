@@ -19,7 +19,11 @@ import { tileAttention } from "../grid/AgentGrid.logic";
 import { Button } from "../ui/button";
 import { ScrollArea } from "../ui/scroll-area";
 import { SidebarInset } from "../ui/sidebar";
-import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadcrumb";
+import {
+  WorkspaceBreadcrumb,
+  WorkspaceBreadcrumbItem,
+  WorkspaceBreadcrumbSeparator,
+} from "../WorkspaceBreadcrumb";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { ProjectBlock } from "./ProjectBlock";
 import { ProjectMap } from "./ProjectMap";
@@ -222,6 +226,7 @@ export function ProjectsPage() {
                     {gt("Projects")}
                   </Link>
                 </WorkspaceBreadcrumbItem>
+                <WorkspaceBreadcrumbSeparator />
                 <WorkspaceBreadcrumbItem current>
                   <h1 className="truncate">{selected.title}</h1>
                 </WorkspaceBreadcrumbItem>

@@ -82,7 +82,13 @@ export function ProjectMap({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative rounded-xl border bg-muted/30 p-3 md:h-[34rem] md:p-0">
+      <div
+        className={cn(
+          "relative rounded-xl border bg-muted/30 p-3 md:p-0",
+          // A chat or two needs far less room than a full team.
+          hubs.length < 3 && hubs.every((hub) => hub.helpers.length === 0) ? "md:h-72" : "md:h-136",
+        )}
+      >
         <svg
           aria-hidden
           viewBox="0 0 100 100"
