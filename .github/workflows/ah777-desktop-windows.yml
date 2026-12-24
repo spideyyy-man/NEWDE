@@ -1,0 +1,70 @@
+# Type checks and builds the unsigned Windows installer for this fork on a
+# GitHub-hosted runner, so no laptop has to. T3 Code's release workflows need
+# Blacksmith runners and T3's signing keys, which a fork does not have.
+#
+#   git tag ah777-v0.1.13 && git push personal ah777-v0.1.13   (installer version 0.1.13)
+#   gh workflow run ah777-desktop-windows.yml --ref <branch>    (version from apps/desktop/package.json)
+#
+# The installer is kept as a run artifact; nothing is published.
+name: Ah777 Desktop Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "ah777-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Type check and build Windows installer
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
+        with:
+          node-version-file: package.json
+          cache: false
+          run-install: false
+
+      - name: Install
+        run: vp install
+
+      - name: Ensure Electron runtime is installed
+        run: vp run --filter @t3tools/desktop ensure:electron
+
+      - name: Type check
+        run: vp run typecheck
+
+      - name: Build Windows installer
+        shell: pwsh
+        env:
+          # Installed copies look for updates in this fork's releases.
+          T3CODE_DESKTOP_UPDATE_REPOSITORY: ${{ github.repository }}
+        run: |
+          $buildArgs = @('--platform', 'win', '--target', 'nsis', '--arch', 'x64', '--output-dir', 'release', '--verbose')
+          if ('${{ github.ref_type }}' -eq 'tag') {
+            $buildArgs += @('--build-version', ('${{ github.ref_name }}' -replace '^ah777-v', ''))
+          }
+          node scripts/build-desktop-artifact.ts @buildArgs
+
+      - name: Upload installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ah777-code-windows-x64
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/*.yml
+          if-no-files-found: error
