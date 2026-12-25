@@ -88,6 +88,7 @@ import * as AntigravityInstallation from "./provider/AntigravityInstallation.ts"
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as AgentMemory from "./memory/AgentMemory.ts";
 import * as AppConnector from "./provider/AppConnector.ts";
+import * as GitHubLibrary from "./sourceControl/GitHubLibrary.ts";
 import * as SkillInstaller from "./provider/SkillInstaller.ts";
 import * as BackgroundPolicy from "./background/BackgroundPolicy.ts";
 import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
@@ -883,6 +884,7 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.mock(ProviderInstallation.ProviderInstallation)({}),
   Layer.mock(SkillInstaller.SkillInstaller)({}),
   Layer.mock(AppConnector.AppConnector)({}),
+  Layer.mock(GitHubLibrary.GitHubLibrary)({}),
   Layer.mock(AgentMemory.AgentMemory)({}),
   Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({}),
   Layer.mock(ProviderLatestVersions.ProviderLatestVersions)({}),

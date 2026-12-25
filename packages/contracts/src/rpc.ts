@@ -503,6 +503,19 @@ import {
   AppRemoveInput,
 } from "./appConnection.ts";
 import {
+  GitHubAccountInput,
+  GitHubAccountList,
+  GitHubCommitFile,
+  GitHubCommitFilesInput,
+  GitHubCommitPage,
+  GitHubCommitsInput,
+  GitHubLibraryError,
+  GitHubLogin,
+  GitHubRepositoryDetail,
+  GitHubRepositoryInput,
+  GitHubSignInPrompt,
+} from "./gitHubLibrary.ts";
+import {
   AgentMemoryError,
   AgentMemoryNotes,
   AgentMemoryScope,
@@ -531,6 +544,14 @@ export const WS_METHODS = {
   appsList: "apps.list",
   appsAdd: "apps.add",
   appsRemove: "apps.remove",
+  gitHubAccounts: "gitHub.accounts",
+  gitHubRepository: "gitHub.repository",
+  gitHubCommits: "gitHub.commits",
+  gitHubCommitFiles: "gitHub.commitFiles",
+  gitHubSignInStart: "gitHub.signInStart",
+  gitHubSignInWait: "gitHub.signInWait",
+  gitHubSignInCancel: "gitHub.signInCancel",
+  gitHubSignOut: "gitHub.signOut",
   memoryRead: "memory.read",
   memoryWrite: "memory.write",
 
@@ -1772,6 +1793,56 @@ const WsAppsRemoveRpc = Rpc.make(WS_METHODS.appsRemove, {
   error: AppRpcError,
 });
 
+const GitHubLibraryRpcError = Schema.Union([GitHubLibraryError, EnvironmentAuthorizationError]);
+
+const WsGitHubAccountsRpc = Rpc.make(WS_METHODS.gitHubAccounts, {
+  payload: Schema.Struct({}),
+  success: GitHubAccountList,
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubRepositoryRpc = Rpc.make(WS_METHODS.gitHubRepository, {
+  payload: GitHubRepositoryInput,
+  success: GitHubRepositoryDetail,
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubCommitsRpc = Rpc.make(WS_METHODS.gitHubCommits, {
+  payload: GitHubCommitsInput,
+  success: GitHubCommitPage,
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubCommitFilesRpc = Rpc.make(WS_METHODS.gitHubCommitFiles, {
+  payload: GitHubCommitFilesInput,
+  success: Schema.Array(GitHubCommitFile),
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubSignInStartRpc = Rpc.make(WS_METHODS.gitHubSignInStart, {
+  payload: Schema.Struct({}),
+  success: GitHubSignInPrompt,
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubSignInWaitRpc = Rpc.make(WS_METHODS.gitHubSignInWait, {
+  payload: Schema.Struct({}),
+  success: Schema.Struct({ login: Schema.NullOr(GitHubLogin) }),
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubSignInCancelRpc = Rpc.make(WS_METHODS.gitHubSignInCancel, {
+  payload: Schema.Struct({}),
+  success: Schema.Void,
+  error: GitHubLibraryRpcError,
+});
+
+const WsGitHubSignOutRpc = Rpc.make(WS_METHODS.gitHubSignOut, {
+  payload: GitHubAccountInput,
+  success: Schema.Void,
+  error: GitHubLibraryRpcError,
+});
+
 const AgentMemoryRpcError = Schema.Union([AgentMemoryError, EnvironmentAuthorizationError]);
 
 const WsMemoryReadRpc = Rpc.make(WS_METHODS.memoryRead, {
@@ -2758,6 +2829,14 @@ export const WsRpcGroup = RpcGroup.make(
   WsAppsListRpc,
   WsAppsAddRpc,
   WsAppsRemoveRpc,
+  WsGitHubAccountsRpc,
+  WsGitHubRepositoryRpc,
+  WsGitHubCommitsRpc,
+  WsGitHubCommitFilesRpc,
+  WsGitHubSignInStartRpc,
+  WsGitHubSignInWaitRpc,
+  WsGitHubSignInCancelRpc,
+  WsGitHubSignOutRpc,
   WsMemoryReadRpc,
   WsMemoryWriteRpc,
   WsProjectsCreateFromThreadRpc,

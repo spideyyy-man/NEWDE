@@ -35,6 +35,7 @@ export * from "./sourceControl.ts";
 export * from "./skillInstall.ts";
 export * from "./agentMemory.ts";
 export * from "./appConnection.ts";
+export * from "./gitHubLibrary.ts";
 export * from "./projectClone.ts";
 export * from "./speech.ts";
 export * from "./pullRequest.ts";

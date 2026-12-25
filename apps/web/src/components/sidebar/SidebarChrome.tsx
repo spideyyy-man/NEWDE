@@ -7,6 +7,7 @@ import {
   LayoutGridIcon,
   SquareKanbanIcon,
   BlocksIcon,
+  FolderGit2Icon,
   BoxesIcon,
   ChevronRightIcon,
   HammerIcon,
@@ -381,6 +382,11 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
     void navigate({ to: "/projects", search: {} });
   };
 
+  const handleGitHubClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/github", search: {} });
+  };
+
   const handleBoardClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/board" });
@@ -416,6 +422,13 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
             badge={<BoardCount />}
             isActive={pathname === "/board"}
             onClick={handleBoardClick}
+          />
+          <SidebarPageLink
+            icon={<FolderGit2Icon />}
+            label="GitHub"
+            hint={gt("See the repositories of all your accounts")}
+            isActive={pathname === "/github"}
+            onClick={handleGitHubClick}
           />
           <SidebarPageLink
             icon={<UsersIcon />}

@@ -86,6 +86,43 @@ export function createSourceControlEnvironmentAtoms<R, E>(
       label: "environment-data:source-control:sign-in-cancel",
       tag: WS_METHODS.sourceControlSignInCancel,
     }),
+    gitHubAccounts: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:github:accounts",
+      tag: WS_METHODS.gitHubAccounts,
+      staleTimeMs: 60_000,
+    }),
+    gitHubRepository: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:github:repository",
+      tag: WS_METHODS.gitHubRepository,
+      staleTimeMs: 60_000,
+    }),
+    gitHubCommits: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:github:commits",
+      tag: WS_METHODS.gitHubCommits,
+      staleTimeMs: 60_000,
+    }),
+    gitHubCommitFiles: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:github:commit-files",
+      tag: WS_METHODS.gitHubCommitFiles,
+      // A commit never changes.
+      staleTimeMs: 60 * 60_000,
+    }),
+    startGitHubSignIn: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:github:sign-in-start",
+      tag: WS_METHODS.gitHubSignInStart,
+    }),
+    waitForGitHubSignIn: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:github:sign-in-wait",
+      tag: WS_METHODS.gitHubSignInWait,
+    }),
+    cancelGitHubSignIn: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:github:sign-in-cancel",
+      tag: WS_METHODS.gitHubSignInCancel,
+    }),
+    signOutOfGitHub: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:github:sign-out",
+      tag: WS_METHODS.gitHubSignOut,
+    }),
     projectClones: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
       label: "environment-data:source-control:project-clones",
       tag: WS_METHODS.subscribeProjectClones,

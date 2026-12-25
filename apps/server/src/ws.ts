@@ -198,6 +198,7 @@ import * as ProviderAuthService from "./provider/ProviderAuthService.ts";
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as AgentMemory from "./memory/AgentMemory.ts";
 import * as AppConnector from "./provider/AppConnector.ts";
+import * as GitHubLibrary from "./sourceControl/GitHubLibrary.ts";
 import * as SkillInstaller from "./provider/SkillInstaller.ts";
 import * as ServerSelfUpdate from "./cloud/selfUpdate.ts";
 import * as NpmRelease from "./cloud/npmRelease.ts";
@@ -1588,6 +1589,7 @@ export const layerWsRpc = (
       const providerInstallation = yield* ProviderInstallation.ProviderInstallation;
       const skillInstaller = yield* SkillInstaller.SkillInstaller;
       const appConnector = yield* AppConnector.AppConnector;
+      const gitHubLibrary = yield* GitHubLibrary.GitHubLibrary;
       const agentMemory = yield* AgentMemory.AgentMemory;
       const serverSelfUpdate = yield* ServerSelfUpdate.ServerSelfUpdate;
       const npmRelease = yield* NpmRelease.NpmRelease;
@@ -3085,6 +3087,14 @@ export const layerWsRpc = (
         [WS_METHODS.appsList]: () => appConnector.list,
         [WS_METHODS.appsAdd]: (input) => appConnector.add(input),
         [WS_METHODS.appsRemove]: (input) => appConnector.remove(input),
+        [WS_METHODS.gitHubAccounts]: () => gitHubLibrary.accounts,
+        [WS_METHODS.gitHubRepository]: (input) => gitHubLibrary.repository(input),
+        [WS_METHODS.gitHubCommits]: (input) => gitHubLibrary.commits(input),
+        [WS_METHODS.gitHubCommitFiles]: (input) => gitHubLibrary.commitFiles(input),
+        [WS_METHODS.gitHubSignInStart]: () => gitHubLibrary.startSignIn,
+        [WS_METHODS.gitHubSignInWait]: () => gitHubLibrary.waitForSignIn,
+        [WS_METHODS.gitHubSignInCancel]: () => gitHubLibrary.cancelSignIn,
+        [WS_METHODS.gitHubSignOut]: (input) => gitHubLibrary.signOut(input),
         [WS_METHODS.memoryRead]: (input) => agentMemory.read(input),
         [WS_METHODS.memoryWrite]: (input) => agentMemory.write(input),
         [WS_METHODS.projectsCreateNew]: (input) =>

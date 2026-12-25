@@ -7,6 +7,7 @@
 - [Messages and context](./user/composer.md)
 - [Skills](./user/skills.md)
 - [Apps](./user/apps.md)
+- [GitHub repositories](./user/github.md)
 - [Memory](./user/memory.md)
 - [Working with threads](./user/thread-sidebar.md)
 - [Agent board](./user/agent-board.md)

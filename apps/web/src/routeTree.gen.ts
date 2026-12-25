@@ -28,6 +28,7 @@ import { Route as ChatNewRouteImport } from './routes/_chat.new'
 import { Route as ChatMemoryRouteImport } from './routes/_chat.memory'
 import { Route as ChatIssuesRouteImport } from './routes/_chat.issues'
 import { Route as ChatGridRouteImport } from './routes/_chat.grid'
+import { Route as ChatGithubRouteImport } from './routes/_chat.github'
 import { Route as ChatCompareRouteImport } from './routes/_chat.compare'
 import { Route as ChatBuildRouteImport } from './routes/_chat.build'
 import { Route as ChatBoardRouteImport } from './routes/_chat.board'
@@ -158,6 +159,11 @@ const ChatIssuesRoute = ChatIssuesRouteImport.update({
 const ChatGridRoute = ChatGridRouteImport.update({
   id: '/grid',
   path: '/grid',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatGithubRoute = ChatGithubRouteImport.update({
+  id: '/github',
+  path: '/github',
   getParentRoute: () => ChatRoute,
 } as any)
 const ChatCompareRoute = ChatCompareRouteImport.update({
@@ -369,6 +375,7 @@ export interface FileRoutesByFullPath {
   '/board': typeof ChatBoardRoute
   '/build': typeof ChatBuildRoute
   '/compare': typeof ChatCompareRoute
+  '/github': typeof ChatGithubRoute
   '/grid': typeof ChatGridRoute
   '/issues': typeof ChatIssuesRoute
   '/memory': typeof ChatMemoryRoute
@@ -425,6 +432,7 @@ export interface FileRoutesByTo {
   '/board': typeof ChatBoardRoute
   '/build': typeof ChatBuildRoute
   '/compare': typeof ChatCompareRoute
+  '/github': typeof ChatGithubRoute
   '/grid': typeof ChatGridRoute
   '/issues': typeof ChatIssuesRoute
   '/memory': typeof ChatMemoryRoute
@@ -484,6 +492,7 @@ export interface FileRoutesById {
   '/_chat/board': typeof ChatBoardRoute
   '/_chat/build': typeof ChatBuildRoute
   '/_chat/compare': typeof ChatCompareRoute
+  '/_chat/github': typeof ChatGithubRoute
   '/_chat/grid': typeof ChatGridRoute
   '/_chat/issues': typeof ChatIssuesRoute
   '/_chat/memory': typeof ChatMemoryRoute
@@ -544,6 +553,7 @@ export interface FileRouteTypes {
     | '/board'
     | '/build'
     | '/compare'
+    | '/github'
     | '/grid'
     | '/issues'
     | '/memory'
@@ -600,6 +610,7 @@ export interface FileRouteTypes {
     | '/board'
     | '/build'
     | '/compare'
+    | '/github'
     | '/grid'
     | '/issues'
     | '/memory'
@@ -658,6 +669,7 @@ export interface FileRouteTypes {
     | '/_chat/board'
     | '/_chat/build'
     | '/_chat/compare'
+    | '/_chat/github'
     | '/_chat/grid'
     | '/_chat/issues'
     | '/_chat/memory'
@@ -848,6 +860,13 @@ declare module '@tanstack/react-router' {
       path: '/grid'
       fullPath: '/grid'
       preLoaderRoute: typeof ChatGridRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/github': {
+      id: '/_chat/github'
+      path: '/github'
+      fullPath: '/github'
+      preLoaderRoute: typeof ChatGithubRouteImport
       parentRoute: typeof ChatRoute
     }
     '/_chat/compare': {
@@ -1183,6 +1202,7 @@ interface ChatRouteChildren {
   ChatBoardRoute: typeof ChatBoardRoute
   ChatBuildRoute: typeof ChatBuildRoute
   ChatCompareRoute: typeof ChatCompareRoute
+  ChatGithubRoute: typeof ChatGithubRoute
   ChatGridRoute: typeof ChatGridRoute
   ChatIssuesRoute: typeof ChatIssuesRoute
   ChatMemoryRoute: typeof ChatMemoryRoute
@@ -1206,6 +1226,7 @@ const ChatRouteChildren: ChatRouteChildren = {
   ChatBoardRoute: ChatBoardRoute,
   ChatBuildRoute: ChatBuildRoute,
   ChatCompareRoute: ChatCompareRoute,
+  ChatGithubRoute: ChatGithubRoute,
   ChatGridRoute: ChatGridRoute,
   ChatIssuesRoute: ChatIssuesRoute,
   ChatMemoryRoute: ChatMemoryRoute,

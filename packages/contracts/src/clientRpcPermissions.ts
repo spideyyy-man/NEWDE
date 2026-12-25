@@ -65,6 +65,11 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   // An app gives every agent here new tools, and a new place to send what it reads.
   [WS_METHODS.appsAdd]: AuthProvidersManageScope,
   [WS_METHODS.appsRemove]: AuthProvidersManageScope,
+  // These change which GitHub accounts this computer is signed in to.
+  [WS_METHODS.gitHubSignInStart]: AuthSettingsWriteScope,
+  [WS_METHODS.gitHubSignInWait]: AuthSettingsWriteScope,
+  [WS_METHODS.gitHubSignInCancel]: AuthSettingsWriteScope,
+  [WS_METHODS.gitHubSignOut]: AuthSettingsWriteScope,
   // Every agent here reads these notes, so changing them is much like adding a skill.
   [WS_METHODS.memoryWrite]: AuthProvidersManageScope,
   [WS_METHODS.sourceControlCloneRepository]: AuthSourceControlWriteScope,

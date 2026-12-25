@@ -135,6 +135,7 @@ import * as AntigravityInstallation from "./provider/AntigravityInstallation.ts"
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as AgentMemory from "./memory/AgentMemory.ts";
 import * as AppConnector from "./provider/AppConnector.ts";
+import * as GitHubLibrary from "./sourceControl/GitHubLibrary.ts";
 import * as SkillInstaller from "./provider/SkillInstaller.ts";
 import * as CodexInstallation from "./provider/CodexInstallation.ts";
 import * as ProviderInstallationGate from "./provider/ProviderInstallationGate.ts";
@@ -787,6 +788,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   layerProviderInstallationRefresh,
   ProviderInstallation.layer,
   AppConnector.layer,
+  GitHubLibrary.layer,
   SkillInstaller.layer.pipe(Layer.provide(layerSourceControlRepositoryService)),
   ReplayMarkers.layer,
   Layer.effectDiscard(ProjectSettingsOverrideSweep.sweep),

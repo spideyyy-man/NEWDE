@@ -1921,6 +1921,17 @@ function OpenCommandPaletteDialog(props: {
 
   actionItems.push({
     kind: "action",
+    value: "action:github",
+    searchTerms: ["github", "repositories", "repos", "commits", "history", "accounts"],
+    title: gt("Open GitHub repositories"),
+    icon: <FolderGit2Icon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/github", search: {} });
+    },
+  });
+
+  actionItems.push({
+    kind: "action",
     value: "action:apps",
     searchTerms: ["apps", "plugins", "connectors", "mcp", "figma", "notion", "integrations"],
     title: gt("Open apps"),

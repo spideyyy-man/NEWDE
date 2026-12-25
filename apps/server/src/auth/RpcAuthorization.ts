@@ -188,6 +188,11 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.projectsCreateNew]: AuthOrchestrationOperateScope,
   [WS_METHODS.skillsList]: AuthOrchestrationReadScope,
   [WS_METHODS.appsList]: AuthOrchestrationReadScope,
+  // An account's private repositories are as sensitive as this computer's files.
+  [WS_METHODS.gitHubAccounts]: AuthFilesystemReadScope,
+  [WS_METHODS.gitHubRepository]: AuthFilesystemReadScope,
+  [WS_METHODS.gitHubCommits]: AuthFilesystemReadScope,
+  [WS_METHODS.gitHubCommitFiles]: AuthFilesystemReadScope,
   // Device notes span every project, so reading them needs more than following one chat.
   [WS_METHODS.memoryRead]: AuthFilesystemReadScope,
   [WS_METHODS.shellOpenInEditor]: AuthOrchestrationOperateScope,
