@@ -193,7 +193,7 @@ export function AgentsPage() {
                   )}
                 </p>
               ) : (
-                <ul className="flex flex-col gap-3">
+                <ul className="stagger-in flex flex-col gap-3">
                   {delegations.map((group) => (
                     <li key={group.key} className="rounded-lg border px-4 py-3">
                       <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">

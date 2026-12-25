@@ -4,6 +4,12 @@ Open **Apps** under **More** in the sidebar to let your agents work in services 
 Adding an app gives it to every connected agent that supports it: Claude, Codex, Cursor, Grok, Kiro
 and OpenCode.
 
+## The built-in browser
+
+Every agent already has a browser, driven by Playwright, to open pages, click, type and take
+screenshots. There is nothing to add: ask an agent to look at a page. Its options are in
+**Settings → Browser**.
+
 ## Add an app
 
 Select **Add** next to a popular app. For any other app, enter a name and its MCP link, which starts

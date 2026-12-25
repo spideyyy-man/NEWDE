@@ -13254,5 +13254,20 @@
   "4f8d23404f0cda42": "Helper agents",
   "a520f98814571237": "Working",
   "4623ebacd76ac107": "{task}: {status}",
-  "4497b4807beddf9c": "Open this agent's chat"
+  "4497b4807beddf9c": "Open this agent's chat",
+  "2722dd0d8a730e66": "Built in",
+  "1de56bdb308ac637": "Every agent has this already.",
+  "aee6b306529c3840": "Browser (Playwright)",
+  "e43dcc60294d8d56": "Ready",
+  "e8dab970fc644026": "Agents open pages, click, type and take screenshots to check their work. Just ask one to look at a page.",
+  "c8e1613eda4b2ff6": "Browser settings",
+  "befcc5090f414e9d": "How to show the agents",
+  "1c1932dc06502fef": "Board",
+  "d2c69b55eae6a345": "3D",
+  "eaf016425fbdbb70": "{count, plural, one {{count} helper} other {{count} helpers}} working",
+  "acb89572d19be0ba": "{count} not shown",
+  "175257f0e58a0e31": "Chats",
+  "61eb7c3f58bd0011": "Turn left",
+  "ec3ba191e04b9ea9": "Turn right",
+  "96138a258047e17b": "Drag to look around. Point at a robot to see its task."
 }

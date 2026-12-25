@@ -65,7 +65,7 @@ function ProjectEntry({
               count: threads.length,
             });
   return (
-    <li className="flex min-w-0 flex-col gap-4 motion-safe:animate-step-in">
+    <li className="flex min-w-0 flex-col gap-4">
       <ProjectBlock
         project={project}
         working={working > 0}
@@ -263,7 +263,7 @@ export function ProjectsPage() {
                   {gt("Build something new")}
                 </Button>
               </div>
-              <ul className="grid gap-x-8 gap-y-10 [grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))]">
+              <ul className="stagger-in grid gap-x-8 gap-y-10 [grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))]">
                 {projects.map((project) => (
                   <ProjectEntry
                     key={`${project.environmentId}:${project.id}`}

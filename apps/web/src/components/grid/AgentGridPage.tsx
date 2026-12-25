@@ -179,7 +179,7 @@ export function AgentGridPage() {
                 {gt("No active threads. Start a few agents and they appear here side by side.")}
               </p>
             ) : (
-              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-3 p-3">
+              <ul className="stagger-in grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-3 p-3">
                 {threads.map((thread) => (
                   <li key={`${thread.environmentId}:${thread.id}`} className="min-w-0">
                     <GridTile

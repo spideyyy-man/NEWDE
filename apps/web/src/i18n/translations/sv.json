@@ -13252,5 +13252,20 @@
   "4f8d23404f0cda42": "Hjälpagenter",
   "a520f98814571237": "Arbetar",
   "4623ebacd76ac107": "{task}: {status}",
-  "4497b4807beddf9c": "Öppna agentens chatt"
+  "4497b4807beddf9c": "Öppna agentens chatt",
+  "2722dd0d8a730e66": "Inbyggt",
+  "1de56bdb308ac637": "Alla agenter har redan det här.",
+  "aee6b306529c3840": "Webbläsare (Playwright)",
+  "e43dcc60294d8d56": "Redo",
+  "e8dab970fc644026": "Agenter öppnar sidor, klickar, skriver och tar skärmbilder för att kontrollera sitt arbete. Be bara en av dem titta på en sida.",
+  "c8e1613eda4b2ff6": "Webbläsarinställningar",
+  "befcc5090f414e9d": "Hur agenterna visas",
+  "1c1932dc06502fef": "Tavla",
+  "d2c69b55eae6a345": "3D",
+  "eaf016425fbdbb70": "{count, plural, one {{count} hjälpare arbetar} other {{count} hjälpare arbetar}}",
+  "acb89572d19be0ba": "{count} visas inte",
+  "175257f0e58a0e31": "Chattar",
+  "61eb7c3f58bd0011": "Vrid åt vänster",
+  "ec3ba191e04b9ea9": "Vrid åt höger",
+  "96138a258047e17b": "Dra för att se dig omkring. Peka på en robot för att se dess uppgift."
 }

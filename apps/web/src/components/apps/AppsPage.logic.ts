@@ -12,6 +12,12 @@ export interface PopularApp {
 /** Only apps an agent can sign in to by itself. Slack, GitHub and Asana need a registered client. */
 export const POPULAR_APPS: readonly PopularApp[] = [
   {
+    name: "figma",
+    brand: "Figma",
+    description: msg("Turn designs into code. Figma only lets in agents it has approved."),
+    url: "https://mcp.figma.com/mcp",
+  },
+  {
     name: "atlassian",
     brand: "Atlassian",
     description: msg("Jira issues and Confluence pages"),
@@ -22,12 +28,6 @@ export const POPULAR_APPS: readonly PopularApp[] = [
     brand: "Canva",
     description: msg("Find, make and export designs"),
     url: "https://mcp.canva.com/mcp",
-  },
-  {
-    name: "figma",
-    brand: "Figma",
-    description: msg("Turn designs into code. Figma only lets in agents it has approved."),
-    url: "https://mcp.figma.com/mcp",
   },
   {
     name: "linear",

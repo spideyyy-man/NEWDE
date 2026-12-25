@@ -8,11 +8,14 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { Link } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
-import { CheckIcon, RotateCcwIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Box as BoxIcon, CheckIcon, RotateCcwIcon, SquareKanbanIcon } from "lucide-react";
+import * as Schema from "effect/Schema";
+import { useEffect, useRef, useState } from "react";
 
 import { isElectron } from "~/env";
 import { useThreadActions } from "../../hooks/useThreadActions";
+import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { useGlide } from "../../lib/glide";
 import { cn } from "../../lib/utils";
 import { useProjects } from "../../state/entities";
 import { environmentThreadShells } from "../../state/threads";
@@ -23,14 +26,18 @@ import { Button } from "../ui/button";
 import { ScrollArea } from "../ui/scroll-area";
 import { SidebarInset } from "../ui/sidebar";
 import { stackedThreadToast, toastManager } from "../ui/toast";
+import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadcrumb";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { HelperBots } from "../agents/HelperBots";
 import { helperLeadKey, helpersByLead } from "../agents/HelperBots.logic";
 import { type BoardColumn, boardTime, groupBoardThreads } from "./AgentBoard.logic";
+import { AgentStage } from "./AgentStage";
 
 /** Done only grows, so the board shows the latest of it; the sidebar lists the rest. */
 const DONE_LIMIT = 20;
+
+const BoardView = Schema.Literals(["board", "room"]);
 
 const COLUMN_MARK: Record<BoardColumn, string> = {
   needsYou: "bg-warning",
@@ -78,7 +85,10 @@ function BoardCard({
     );
   };
   return (
-    <li className="flex min-w-0 flex-col gap-2 rounded-lg border bg-card p-3 text-card-foreground transition-colors hover:border-foreground/30 motion-safe:animate-step-in">
+    <li
+      data-glide={helperLeadKey(thread)}
+      className="lift flex min-w-0 flex-col gap-2 rounded-lg border bg-card p-3 text-card-foreground hover:border-foreground/30"
+    >
       <Link
         to="/$environmentId/$threadId"
         params={{ environmentId: thread.environmentId, threadId: thread.id }}
@@ -136,6 +146,9 @@ function BoardCard({
 export function AgentBoardPage() {
   const gt = useGT();
   const [now, setNow] = useState(() => Date.now());
+  const [view, setView] = useLocalStorage("agent-board-view", "board", BoardView);
+  const board = useRef<HTMLDivElement>(null);
+  useGlide(board);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- interval keeps relative times and snooze filtering current while this page is mounted.
   useEffect(() => {
@@ -187,49 +200,77 @@ export function AgentBoardPage() {
               <h1 className="truncate">{gt("Agent board")}</h1>
             </WorkspaceBreadcrumbItem>
           </WorkspaceBreadcrumb>
+          <ToggleGroup
+            aria-label={gt("How to show the agents")}
+            className="ms-auto shrink-0"
+            value={[view]}
+            onValueChange={([next]) => {
+              if (next === "board" || next === "room") setView(next);
+            }}
+          >
+            <Toggle value="board">
+              <SquareKanbanIcon aria-hidden />
+              {gt("Board", { $context: "shows agents as cards in columns" })}
+            </Toggle>
+            <Toggle value="room">
+              <BoxIcon aria-hidden />
+              {gt("3D", { $context: "shows agents as robots in a 3D room" })}
+            </Toggle>
+          </ToggleGroup>
         </WorkspacePageHeader>
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="grid items-start gap-3 p-3 md:grid-cols-2 xl:grid-cols-4">
-            {presentation.map(({ column, title, empty }) => {
-              const threads = columns[column];
-              const shown = column === "done" ? threads.slice(0, DONE_LIMIT) : threads;
-              return (
-                <section
-                  key={column}
-                  aria-labelledby={`board-${column}`}
-                  className="flex min-w-0 flex-col gap-2 rounded-xl bg-muted/40 p-2"
-                >
-                  <h2
-                    id={`board-${column}`}
-                    className="flex items-center gap-2 px-1 py-1 text-sm font-medium"
+        {view === "room" ? (
+          <AgentStage
+            columns={columns}
+            zones={presentation}
+            helpersOf={(thread) => helpers.get(helperLeadKey(thread)) ?? []}
+          />
+        ) : (
+          <ScrollArea className="min-h-0 flex-1">
+            <div ref={board} className="grid items-start gap-3 p-3 md:grid-cols-2 xl:grid-cols-4">
+              {presentation.map(({ column, title, empty }) => {
+                const threads = columns[column];
+                const shown = column === "done" ? threads.slice(0, DONE_LIMIT) : threads;
+                return (
+                  <section
+                    key={column}
+                    aria-labelledby={`board-${column}`}
+                    className="flex min-w-0 flex-col gap-2 rounded-xl bg-muted/40 p-2"
                   >
-                    <span aria-hidden className={cn("size-2 rounded-full", COLUMN_MARK[column])} />
-                    {title}
-                    <span className="text-xs font-normal text-muted-foreground tabular-nums">
-                      {threads.length}
-                    </span>
-                  </h2>
-                  {shown.length === 0 ? (
-                    <p className="px-1 pb-2 text-xs text-muted-foreground">{empty}</p>
-                  ) : (
-                    <ul className="flex min-w-0 flex-col gap-2">
-                      {shown.map((thread) => (
-                        <BoardCard
-                          key={`${thread.environmentId}:${thread.id}`}
-                          thread={thread}
-                          column={column}
-                          helpers={helpers.get(helperLeadKey(thread)) ?? []}
-                          projectTitle={projectTitle(thread)}
-                          now={now}
-                        />
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        </ScrollArea>
+                    <h2
+                      id={`board-${column}`}
+                      className="flex items-center gap-2 px-1 py-1 text-sm font-medium"
+                    >
+                      <span
+                        aria-hidden
+                        className={cn("size-2 rounded-full", COLUMN_MARK[column])}
+                      />
+                      {title}
+                      <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                        {threads.length}
+                      </span>
+                    </h2>
+                    {shown.length === 0 ? (
+                      <p className="px-1 pb-2 text-xs text-muted-foreground">{empty}</p>
+                    ) : (
+                      <ul className="stagger-in flex min-w-0 flex-col gap-2">
+                        {shown.map((thread) => (
+                          <BoardCard
+                            key={`${thread.environmentId}:${thread.id}`}
+                            thread={thread}
+                            column={column}
+                            helpers={helpers.get(helperLeadKey(thread)) ?? []}
+                            projectTitle={projectTitle(thread)}
+                            now={now}
+                          />
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          </ScrollArea>
+        )}
       </div>
     </SidebarInset>
   );

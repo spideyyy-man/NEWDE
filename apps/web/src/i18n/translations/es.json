@@ -13240,5 +13240,20 @@
   "4f8d23404f0cda42": "Agentes ayudantes",
   "a520f98814571237": "Trabajando",
   "4623ebacd76ac107": "{task}: {status}",
-  "4497b4807beddf9c": "Abrir el chat de este agente"
+  "4497b4807beddf9c": "Abrir el chat de este agente",
+  "2722dd0d8a730e66": "Integrado",
+  "1de56bdb308ac637": "Todos los agentes ya lo tienen.",
+  "aee6b306529c3840": "Navegador (Playwright)",
+  "e43dcc60294d8d56": "Listo",
+  "e8dab970fc644026": "Los agentes abren páginas, hacen clic, escriben y toman capturas para comprobar su trabajo. Solo pídele a uno que mire una página.",
+  "c8e1613eda4b2ff6": "Ajustes del navegador",
+  "befcc5090f414e9d": "Cómo mostrar los agentes",
+  "1c1932dc06502fef": "Tablero",
+  "d2c69b55eae6a345": "3D",
+  "eaf016425fbdbb70": "{count, plural, one {{count} ayudante trabajando} other {{count} ayudantes trabajando}}",
+  "acb89572d19be0ba": "{count} sin mostrar",
+  "175257f0e58a0e31": "Chats",
+  "61eb7c3f58bd0011": "Girar a la izquierda",
+  "ec3ba191e04b9ea9": "Girar a la derecha",
+  "96138a258047e17b": "Arrastra para mirar alrededor. Apunta a un robot para ver su tarea."
 }

@@ -13245,5 +13245,20 @@
   "4f8d23404f0cda42": "Helfende Agenten",
   "a520f98814571237": "Arbeitet",
   "4623ebacd76ac107": "{task}: {status}",
-  "4497b4807beddf9c": "Chat dieses Agenten öffnen"
+  "4497b4807beddf9c": "Chat dieses Agenten öffnen",
+  "2722dd0d8a730e66": "Integriert",
+  "1de56bdb308ac637": "Das hat jeder Agent bereits.",
+  "aee6b306529c3840": "Browser (Playwright)",
+  "e43dcc60294d8d56": "Bereit",
+  "e8dab970fc644026": "Agenten öffnen Seiten, klicken, tippen und machen Screenshots, um ihre Arbeit zu prüfen. Bitte einfach einen, sich eine Seite anzusehen.",
+  "c8e1613eda4b2ff6": "Browser-Einstellungen",
+  "befcc5090f414e9d": "Darstellung der Agenten",
+  "1c1932dc06502fef": "Board",
+  "d2c69b55eae6a345": "3D",
+  "eaf016425fbdbb70": "{count, plural, one {{count} Helfer arbeitet} other {{count} Helfer arbeiten}}",
+  "acb89572d19be0ba": "{count} nicht angezeigt",
+  "175257f0e58a0e31": "Chats",
+  "61eb7c3f58bd0011": "Nach links drehen",
+  "ec3ba191e04b9ea9": "Nach rechts drehen",
+  "96138a258047e17b": "Zum Umsehen ziehen. Zeige auf einen Roboter, um seine Aufgabe zu sehen."
 }

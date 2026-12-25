@@ -9,10 +9,18 @@ import { resolveThreadRouteTarget } from "../threadRoutes";
 import { retainThreadFindForRoute } from "../components/chat/threadFindStore";
 import { ThreadLinkPrompt } from "../components/promptLinks/ThreadLinkPrompt";
 import { useShownThreadRouteTarget } from "../hooks/useShownThreadRouteTarget";
+import { useChatFade } from "../lib/glide";
 
 function ChatRouteLayout() {
   // Render both routes here so draft promotion keeps the same ChatView mounted.
   const { shownTarget, modalOpen } = useShownThreadRouteTarget();
+  useChatFade(
+    shownTarget === null
+      ? null
+      : shownTarget.kind === "server"
+        ? shownTarget.threadRef.threadId
+        : shownTarget.draftId,
+  );
   return (
     <>
       {shownTarget?.kind === "server" && !modalOpen ? (

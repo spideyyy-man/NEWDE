@@ -30,6 +30,7 @@ import {
 } from "../../navigationHistory";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
+import { useQuietThreadShells } from "../../state/entities";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
 import {
   resolveEnvironmentIdentificationPillLabel,
@@ -37,8 +38,10 @@ import {
   SidebarStageBackdrop,
   useEnvironmentStageLabel,
 } from "../SidebarStageBackdrop";
+import { groupBoardThreads } from "../board/AgentBoard.logic";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import {
   SidebarFooter,
   SidebarGroup,
@@ -58,6 +61,8 @@ import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
+import { useNowMinute } from "~/hooks/useNowMinute";
+import { glideMark } from "~/lib/glide";
 import { observeResize } from "~/lib/observeResize";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
@@ -224,9 +229,13 @@ function SidebarPageLink({
   hint,
   isActive,
   onClick,
+  size,
+  badge,
 }: {
   icon: ReactNode;
   label: string;
+  size?: "sm";
+  badge?: ReactNode;
   /** Says what the page is for while the row is hovered or focused. */
   hint: string;
   isActive: boolean;
@@ -241,21 +250,52 @@ function SidebarPageLink({
               aria-current={isActive ? "page" : undefined}
               isActive={isActive}
               onClick={onClick}
+              size={size}
             >
-              {isActive ? (
-                <span
-                  aria-hidden
-                  className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary motion-safe:animate-nav-mark"
-                />
-              ) : null}
               {icon}
-              <span>{label}</span>
+              <span className="min-w-0 truncate">{label}</span>
+              {badge}
             </SidebarMenuButton>
           }
         />
-        <TooltipPopup side="right">{hint}</TooltipPopup>
+        <TooltipPopup side="right">
+          {size === "sm" ? <span className="block font-medium">{label}</span> : null}
+          {hint}
+        </TooltipPopup>
       </Tooltip>
+      {isActive ? (
+        <span
+          ref={glideMark}
+          aria-hidden
+          className="pointer-events-none absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary"
+        />
+      ) : null}
     </SidebarMenuItem>
+  );
+}
+
+/** How many chats wait for you, or else how many are working, so the board need not be opened to know. */
+function BoardCount() {
+  const gt = useGT();
+  const columns = groupBoardThreads(useQuietThreadShells(), useNowMinute());
+  const waiting = columns.needsYou.length;
+  const count = waiting > 0 ? waiting : columns.working.length;
+  if (count === 0) return null;
+  return (
+    <span
+      key={`${waiting > 0} ${count}`}
+      className={cn(
+        "ms-auto min-w-5 shrink-0 rounded-full px-1.5 text-center text-xs leading-5 tabular-nums motion-safe:animate-welcome-pop",
+        waiting > 0 ? "bg-warning/15 text-warning-foreground" : "bg-info/15 text-info-foreground",
+      )}
+    >
+      <span className="sr-only">
+        {waiting > 0
+          ? gt("Needs you")
+          : gt("Working", { $context: "board column of agents that are running" })}{" "}
+      </span>
+      {count}
+    </span>
   );
 }
 
@@ -354,7 +394,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
   return (
     <SidebarGroup>
       <nav aria-label={gt("Pages")}>
-        <SidebarMenu>
+        <SidebarMenu layout="dense">
           <SidebarPageLink
             icon={<HammerIcon />}
             label={gt("Build", { $context: "page where you start making something new" })}
@@ -373,6 +413,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
             icon={<SquareKanbanIcon />}
             label={gt("Agent board")}
             hint={gt("See what is working, waiting for you or done")}
+            badge={<BoardCount />}
             isActive={pathname === "/board"}
             onClick={handleBoardClick}
           />
@@ -383,20 +424,21 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
             isActive={pathname === "/accounts"}
             onClick={handleAccountsClick}
           />
-          <SidebarMenuItem>
-            <SidebarMenuButton aria-expanded={showMore} onClick={toggleMore}>
-              <ChevronRightIcon
-                className={cn(
-                  "transition-transform duration-200 motion-reduce:transition-none",
-                  showMore && "rotate-90",
-                )}
-              />
-              <span>{gt("More", { $context: "shows the rest of the sidebar pages" })}</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          {showMore ? (
-            <>
+        </SidebarMenu>
+        <Collapsible open={showMore} onOpenChange={toggleMore}>
+          <CollapsibleTrigger render={<SidebarMenuButton />}>
+            <ChevronRightIcon
+              className={cn(
+                "transition-transform duration-200 motion-reduce:transition-none",
+                showMore && "rotate-90",
+              )}
+            />
+            <span>{gt("More", { $context: "shows the rest of the sidebar pages" })}</span>
+          </CollapsibleTrigger>
+          <CollapsiblePanel>
+            <SidebarMenu layout="grid">
               <SidebarPageLink
+                size="sm"
                 icon={<PuzzleIcon />}
                 label={gt("Skills")}
                 hint={gt("Teach every agent a new job")}
@@ -404,6 +446,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
                 onClick={handleSkillsClick}
               />
               <SidebarPageLink
+                size="sm"
                 icon={<BlocksIcon />}
                 label={gt("Apps", { $context: "services such as Figma that agents can use" })}
                 hint={gt("Let your agents use Figma, Notion and more")}
@@ -411,6 +454,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
                 onClick={handleAppsClick}
               />
               <SidebarPageLink
+                size="sm"
                 icon={<NotebookPenIcon />}
                 label={gt("Memory", { $context: "what agents remember" })}
                 hint={gt("What your agents remember")}
@@ -418,6 +462,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
                 onClick={handleMemoryClick}
               />
               <SidebarPageLink
+                size="sm"
                 icon={<BotIcon />}
                 label={gt("Agent overview")}
                 hint={gt("What each agent is doing now")}
@@ -425,6 +470,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
                 onClick={handleAgentsClick}
               />
               <SidebarPageLink
+                size="sm"
                 icon={<LayoutGridIcon />}
                 label={gt("Agent grid")}
                 hint={gt("Watch several chats side by side")}
@@ -433,6 +479,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
               />
               {pullRequestsSupported ? (
                 <SidebarPageLink
+                  size="sm"
                   icon={<PullRequestGlyph.pullRequest />}
                   label={gt("Pull requests")}
                   hint={gt("Review and merge code changes")}
@@ -442,6 +489,7 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
               ) : null}
               {issuesSupported ? (
                 <SidebarPageLink
+                  size="sm"
                   icon={<IssueGlyph.issue />}
                   label={gt("Issues", { $context: "sidebar link to the list of issues" })}
                   hint={gt("Bugs and tasks from your repositories")}
@@ -450,15 +498,16 @@ export const SidebarPageNav = memo(function SidebarPageNav() {
                 />
               ) : null}
               <SidebarPageLink
+                size="sm"
                 icon={<ChartNoAxesColumnIcon />}
                 label={gt("Usage")}
                 hint={gt("How much of each plan you have used")}
                 isActive={pathname === "/usage"}
                 onClick={handleUsageClick}
               />
-            </>
-          ) : null}
-        </SidebarMenu>
+            </SidebarMenu>
+          </CollapsiblePanel>
+        </Collapsible>
       </nav>
     </SidebarGroup>
   );

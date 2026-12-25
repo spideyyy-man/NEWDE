@@ -28,7 +28,7 @@ export function AgentAccountsPage() {
           </WorkspaceBreadcrumb>
         </WorkspacePageHeader>
         <ScrollArea className="min-h-0 flex-1">
-          <div className="mx-auto w-full max-w-3xl px-6 pb-8">
+          <div className="mx-auto w-full max-w-3xl px-6 pb-8 motion-safe:animate-step-in">
             {environmentId === null ? (
               <p className="py-6 text-sm text-muted-foreground">
                 {gt("Connect to a computer to set up agents.")}

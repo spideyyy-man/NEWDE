@@ -17,8 +17,10 @@ import {
   PROVIDER_DISPLAY_NAMES,
   type ServerProvider,
 } from "@t3tools/contracts";
+import { Link } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import { msg, useGT, useMessages } from "gt-react";
+import { GlobeIcon } from "lucide-react";
 import { type FormEvent, useState } from "react";
 
 import { isElectron } from "~/env";
@@ -26,6 +28,7 @@ import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { useEnvironmentQuery } from "~/state/query";
 import { serverEnvironment } from "~/state/server";
 import { useAtomCommand } from "~/state/use-atom-command";
+import { helperHue } from "../agents/HelperBots";
 import { Section } from "../skills/SkillsPage";
 import { agentNames } from "../skills/SkillsPage.logic";
 import {
@@ -37,6 +40,7 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
 } from "../ui/alert-dialog";
+import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { ScrollArea } from "../ui/scroll-area";
@@ -95,6 +99,54 @@ function AddOutcome({ result }: { readonly result: AppAddResult }) {
         </span>
       ) : null}
     </div>
+  );
+}
+
+/** The first letter stands in for a logo, so no brand artwork ships with the app. */
+function AppTile({ name }: { readonly name: string }) {
+  return (
+    <span
+      aria-hidden
+      className="flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-semibold text-white"
+      style={{ background: `hsl(${helperHue(name)} 48% 42%)` }}
+    >
+      {name.slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
+
+/** What every agent has from the start, so people do not go looking for a browser to install. */
+function BuiltIn() {
+  const gt = useGT();
+  return (
+    <Section title={gt("Built in")} description={gt("Every agent has this already.")}>
+      <div className="lift flex items-center gap-3 rounded-lg border bg-card px-4 py-3 text-card-foreground">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
+          <GlobeIcon aria-hidden className="size-5" />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <span className="flex items-center gap-2 text-sm">
+            {gt("Browser (Playwright)")}
+            <Badge size="sm" variant="success">
+              {gt("Ready", { $context: "a built-in tool that needs no setup" })}
+            </Badge>
+          </span>
+          <span className="text-xs text-muted-foreground">
+            {gt(
+              "Agents open pages, click, type and take screenshots to check their work. Just ask one to look at a page.",
+            )}
+          </span>
+        </div>
+        <Button
+          size="sm"
+          variant="outline"
+          aria-label={gt("Browser settings")}
+          render={<Link to="/settings/browser" />}
+        >
+          {gt("Settings")}
+        </Button>
+      </div>
+    </Section>
   );
 }
 
@@ -168,12 +220,16 @@ function AddApps({
         title={gt("Popular apps")}
         description={gt("Adding one gives it to every connected agent.")}
       >
-        <ul className="divide-y rounded-lg border">
+        <ul className="stagger-in grid gap-2 sm:grid-cols-2">
           {POPULAR_APPS.map((app) => {
             const missing = agentsMissing(app, data.agents, data.apps);
             const added = data.agents.length > 0 && missing.length === 0;
             return (
-              <li key={app.name} className="flex items-center gap-3 px-4 py-2.5">
+              <li
+                key={app.name}
+                className="lift flex items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-card-foreground"
+              >
+                <AppTile name={app.brand} />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="text-sm">{app.brand}</span>
                   <span className="text-xs text-muted-foreground">{m(app.description)}</span>
@@ -363,6 +419,7 @@ function EnvironmentApps({ environmentId }: { readonly environmentId: Environmen
       )}
       {data === null ? null : (
         <>
+          <BuiltIn />
           <AddApps environmentId={environmentId} data={data} onChanged={query.refresh} />
           <YourApps environmentId={environmentId} apps={data.apps} onChanged={query.refresh} />
           {others.length > 0 ? (

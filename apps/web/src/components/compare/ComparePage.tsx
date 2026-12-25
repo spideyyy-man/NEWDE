@@ -91,7 +91,7 @@ function Attempt({
   let answer: string | null = null;
   for (const { item } of rows) if (item.type === "assistant_message") answer = item.text;
   return (
-    <li className="flex min-w-0 flex-col rounded-xl border bg-card text-card-foreground motion-safe:animate-step-in">
+    <li className="flex min-w-0 flex-col rounded-xl border bg-card text-card-foreground">
       <div className="flex min-w-0 items-center gap-2 border-b px-3 py-2">
         {provider ? (
           <ProviderInstanceIcon
@@ -236,7 +236,7 @@ export function ComparePage({ env, comparison }: CompareSearch) {
                   ? gt("You can keep one when every agent has finished or been stopped.")
                   : gt("Keep the best one. The others move to Done and can be reopened.")}
               </p>
-              <ul className="grid items-stretch gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
+              <ul className="stagger-in grid items-stretch gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
                 {threads.map((thread) => (
                   <Attempt
                     key={thread.id}
