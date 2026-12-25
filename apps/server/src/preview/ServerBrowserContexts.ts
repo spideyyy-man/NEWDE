@@ -109,7 +109,8 @@ const chromeIdentity = (
     { brand: "Not A(Brand", version: names("99") },
   ];
   return {
-    userAgent: browser.userAgent.replace(/HeadlessChrome\/[\d.]+/, chromeToken(major)),
+    // An installed Chrome may be another version than the one the launch named.
+    userAgent: browser.userAgent.replace(/(?:Headless)?Chrome\/[\d.]+/, chromeToken(major)),
     userAgentMetadata: {
       brands: brands((value) => value),
       fullVersionList: brands((value) => (value === major ? fullVersion : `${value}.0.0.0`)),

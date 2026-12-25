@@ -138,6 +138,8 @@ export class PreviewBrowser extends Context.Service<
 export interface PreviewBrowserOptions {
   readonly baseDir: string;
   readonly release?: PreviewBrowserRelease | null;
+  /** Browsers already on this machine, best first. One of them saves the download. */
+  readonly installedBrowsers?: ReadonlyArray<string>;
   /** How long a caller waits on an install in progress. Provider tool calls time out near 60s. */
   readonly wait?: Duration.Input;
 }
@@ -193,6 +195,20 @@ export const makePreviewBrowser = Effect.fn("PreviewBrowser.make")(function* (
       Effect.orElseSucceed(() => Option.none<string>()),
     );
   };
+
+  const installedBrowser = Effect.gen(function* () {
+    for (const executable of options.installedBrowsers ?? []) {
+      if (yield* fs.exists(executable).pipe(Effect.orElseSucceed(() => false))) {
+        return Option.some(executable);
+      }
+    }
+    return Option.none<string>();
+  });
+
+  const available = Effect.gen(function* () {
+    const pinned = release === null ? Option.none<string>() : yield* installedExecutable(release);
+    return Option.isSome(pinned) ? pinned : yield* installedBrowser;
+  });
 
   const download = Effect.fn("PreviewBrowser.download")(
     function* (release: PreviewBrowserRelease, archivePath: string) {
@@ -362,7 +378,7 @@ export const makePreviewBrowser = Effect.fn("PreviewBrowser.make")(function* (
           state = { _tag: "idle" };
           return failed;
         }
-        const installed = yield* installedExecutable(release);
+        const installed = yield* available;
         if (Option.isSome(installed)) {
           state = { _tag: "installed", executable: installed.value };
           return state;
@@ -433,15 +449,32 @@ export const makePreviewBrowser = Effect.fn("PreviewBrowser.make")(function* (
     }
   }).pipe(Effect.withSpan("PreviewBrowser.executable"));
 
-  const installed = release === null ? Effect.succeedNone : installedExecutable(release);
+  return PreviewBrowser.of({ executable, installed: available });
+});
 
-  return PreviewBrowser.of({ executable, installed });
+/**
+ * Chrome or Edge on Windows, which comes with Edge. Linux needs the pinned build for its sandbox
+ * profile. They start with a profile of their own, so nobody's tabs or logins are touched.
+ */
+const windowsBrowsers = Effect.gen(function* () {
+  if ((yield* HostProcess.Platform) !== "win32") return [];
+  const path = yield* Path.Path;
+  const environment = yield* HostProcess.Environment;
+  const roots = ["ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"].flatMap(
+    (name) => environment[name] ?? [],
+  );
+  return ["Google/Chrome/Application/chrome.exe", "Microsoft/Edge/Application/msedge.exe"].flatMap(
+    (executable) => roots.map((root) => path.join(root, executable)),
+  );
 });
 
 export const layer = Layer.effect(
   PreviewBrowser,
   Effect.gen(function* () {
     const config = yield* ServerConfig.ServerConfig;
-    return yield* makePreviewBrowser({ baseDir: config.baseDir });
+    return yield* makePreviewBrowser({
+      baseDir: config.baseDir,
+      installedBrowsers: yield* windowsBrowsers,
+    });
   }),
 );
